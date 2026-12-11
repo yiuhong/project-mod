@@ -1,0 +1,524 @@
+/*
+ * Shared chrome theme for statistics teaching demos.
+ * Light UI: panels #f6f6f6, white cards, black borders, black/white
+ * pills, Arial/Helvetica. The page itself is white paper with a very
+ * faint blue grid and a thin red edge, the same red as the library
+ * margin and a little brighter than the first sheet, at a lower
+ * opacity so the demo page stays quieter. That grid does not enter
+ * a plot, a canvas, or a connection note.
+ *
+ * Chart and data-encoding colours stay local to each demo.
+ * Do not put series colours, histogram fills, mean/median/mode markers,
+ * SS partitions, or other pedagogical encodings in this file.
+ */
+
+:root {
+    --demo-bg: #f6f6f6;
+    --demo-card: #ffffff;
+    --demo-text: #000000;
+    --demo-border: #000000;
+    --demo-panel: #f6f6f6;
+    --demo-radius: 4px;
+    --demo-font: Arial, Helvetica, sans-serif;
+}
+
+.demo-page {
+    background: var(--demo-bg) !important;
+    color: var(--demo-text) !important;
+    font-family: var(--demo-font) !important;
+}
+
+.demo-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 0 0 1.25rem;
+}
+
+.demo-card {
+    background: var(--demo-card) !important;
+    color: var(--demo-text) !important;
+    border: 1px solid var(--demo-border) !important;
+    border-radius: var(--demo-radius) !important;
+    box-shadow: none !important;
+    font-family: var(--demo-font);
+}
+
+.demo-panel {
+    background: var(--demo-panel) !important;
+    color: var(--demo-text) !important;
+    border: 1px solid var(--demo-border) !important;
+    border-radius: var(--demo-radius) !important;
+    box-shadow: none !important;
+}
+
+.demo-header {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+    border-radius: var(--demo-radius);
+    padding: 1.05rem 1.25rem;
+    font-family: var(--demo-font);
+}
+
+.demo-card > .demo-header {
+    border: none !important;
+    border-bottom: 1px solid #000000 !important;
+    border-radius: 0;
+    margin: 0;
+}
+
+.demo-header h1,
+.demo-header h2,
+.demo-header p,
+.demo-header strong {
+    color: #ffffff !important;
+    font-family: var(--demo-font);
+}
+
+.demo-header h1,
+.demo-header h2 {
+    font-weight: bold;
+    letter-spacing: 0.01em;
+    margin: 0 0 0.35rem;
+}
+
+.demo-header p {
+    margin: 0;
+}
+
+.demo-header p + p {
+    margin-top: 0.55rem;
+}
+
+.demo-header a,
+.demo-header a:hover {
+    color: #ffffff !important;
+}
+
+.demo-header .katex {
+    color: #ffffff !important;
+}
+
+.page-head.demo-header {
+    margin: 0 0 16px;
+}
+
+.demo-back {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0.5em 1em;
+    border: 1px solid #000000 !important;
+    border-radius: 3em !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    font-family: var(--demo-font);
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    text-decoration: none !important;
+}
+
+.demo-back:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+.demo-btn,
+.demo-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: auto;
+    margin: 0;
+    padding: 0.55em 1.1em;
+    border: 1px solid #000000 !important;
+    border-radius: 3em !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    font-family: var(--demo-font);
+    font-size: 0.82rem;
+    font-weight: bold;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    text-transform: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.demo-btn:hover,
+.demo-chip:hover {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+.demo-btn-primary,
+.demo-chip.is-active,
+.demo-btn.is-active {
+    background: #000000 !important;
+    border-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* .demo-btn-primary is a command and inverts on hover.
+   .demo-chip.is-active and .demo-btn.is-active are the current
+   mode and stay black. See docs/button-conventions.md. */
+.demo-btn-primary:hover {
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+
+.demo-chip.is-active:hover,
+.demo-chip.is-active:focus,
+.demo-chip.is-active:focus-visible,
+.demo-btn.is-active:hover,
+.demo-btn.is-active:focus,
+.demo-btn.is-active:focus-visible {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+.demo-btn:focus,
+.demo-chip:focus,
+.demo-back:focus {
+    outline: none;
+}
+
+.demo-btn:focus-visible,
+.demo-chip:focus-visible,
+.demo-back:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 3px;
+}
+
+/* Section pages. A light rail with rectangular tabs on a shared baseline.
+   A 1px bar sits only between neighbouring tabs. The selected tab stays
+   black on hover and focus. See docs/button-conventions.md. */
+.demo-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0;
+    margin: 0 0 12px;
+    padding: 8px 10px 0;
+    border: 0;
+    border-bottom: 1px solid #000000;
+    background: #f6f6f6;
+}
+
+.demo-tab {
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 -1px;
+    padding: 0.55em 0.9em;
+    border: 1px solid transparent;
+    border-bottom: 1px solid #000000;
+    border-radius: 0;
+    background: transparent;
+    color: #000000;
+    box-shadow: none;
+    font-family: var(--demo-font);
+    font-size: 0.82rem;
+    font-weight: bold;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+    cursor: pointer;
+}
+
+.demo-tab:not(:last-child) {
+    margin-right: 21px;
+}
+
+.demo-tab:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 0.4em;
+    bottom: 0.45em;
+    left: calc(100% + 10px);
+    width: 1px;
+    background: #000000;
+    pointer-events: none;
+}
+
+.demo-tab:hover {
+    background: #000000;
+    color: #ffffff;
+    border-color: transparent;
+    border-bottom-color: #000000;
+}
+
+.demo-tab[aria-selected="true"],
+.demo-tab[aria-selected="true"]:hover,
+.demo-tab[aria-selected="true"]:focus,
+.demo-tab[aria-selected="true"]:focus-visible {
+    background: #000000;
+    color: #ffffff;
+    border-color: transparent;
+    border-bottom-color: #000000;
+}
+
+.demo-tab:focus {
+    outline: none;
+}
+
+.demo-tab:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 3px;
+}
+
+.demo-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.35rem;
+    background: var(--demo-panel);
+    border: 1px solid var(--demo-border);
+    border-radius: var(--demo-radius);
+}
+
+.demo-chip-group .demo-chip {
+    flex: 1 1 auto;
+}
+
+.demo-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    justify-content: center;
+    padding: 1rem 1.25rem;
+    background: var(--demo-card);
+    border-bottom: 1px solid var(--demo-border);
+}
+
+.demo-footer {
+    background: var(--demo-panel) !important;
+    color: var(--demo-text) !important;
+    border-top: 1px solid var(--demo-border) !important;
+    font-family: var(--demo-font);
+}
+
+.demo-divider {
+    border-top: 1px solid var(--demo-border);
+}
+
+.demo-page input[type="range"] {
+    accent-color: #000000 !important;
+}
+
+/*
+ * STANDING STANDARD for every new demonstration. See CONTRIBUTING.md.
+ * Load this theme and keep body.demo-page. Do not override this hit
+ * box back to a thin appearance:none track. Page-specific thumb colors
+ * are fine.
+ *
+ * Phone and coarse pointers: a 44px target, track still an 8px rule.
+ * body.demo-page beats a later page rule that paints a 4px track
+ * or a thumb with a negative margin, so the hit box stays 44px.
+ * Thumb fill is only a fallback; a demo that paints its own thumb keeps that color.
+ */
+@media (max-width: 768px), (pointer: coarse) {
+    body.demo-page input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 44px;
+        margin-top: 0;
+        margin-bottom: 0;
+        background: transparent !important;
+        border-radius: 0;
+        /* A vertical finger scrolls the page. The horizontal drag stays with the control. */
+        touch-action: pan-y pinch-zoom;
+    }
+
+    body.demo-page input[type="range"]::-webkit-slider-runnable-track {
+        height: 8px;
+        background: #e2e8f0;
+        border-radius: 999px;
+    }
+
+    body.demo-page input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 28px;
+        height: 28px;
+        margin-top: -10px;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    body.demo-page input[type="range"]::-moz-range-track {
+        height: 8px;
+        background: #e2e8f0;
+        border: none;
+        border-radius: 999px;
+    }
+
+    body.demo-page input[type="range"]::-moz-range-thumb {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    /* Less specific than a demo's own thumb color or border. */
+    ::-webkit-slider-thumb {
+        background-color: #0f172a;
+        border: 2px solid #ffffff;
+    }
+
+    ::-moz-range-thumb {
+        background-color: #0f172a;
+        border: 2px solid #ffffff;
+    }
+}
+
+.demo-btn.is-block,
+.demo-chip.is-block {
+    width: 100%;
+}
+
+.demo-select {
+    width: 100%;
+    display: block;
+    background: var(--demo-card) !important;
+    color: var(--demo-text) !important;
+    border: 1px solid var(--demo-border) !important;
+    border-radius: var(--demo-radius) !important;
+    box-shadow: none !important;
+    font-family: var(--demo-font);
+    font-size: 0.875rem;
+    padding: 0.55rem 0.75rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.demo-select:focus {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
+}
+
+.demo-value {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--demo-font);
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: #000000 !important;
+    background: #ffffff !important;
+    border: 1px solid #000000;
+    border-radius: 3em;
+    padding: 0.1em 0.7em;
+    line-height: 1.4;
+}
+
+.demo-page .demo-header :is(h1, h2, h3, p, span, strong) {
+    color: #ffffff !important;
+}
+
+.demo-prose,
+.demo-prose p,
+.demo-prose strong,
+.demo-card > h3,
+.demo-card > h4,
+.demo-card label,
+.demo-card .demo-panel h4,
+.demo-card .demo-panel p:not(.text-emerald-600) {
+    color: var(--demo-text);
+}
+
+.demo-page .demo-card h1,
+.demo-page .demo-card h2,
+.demo-page .demo-card h3,
+.demo-page .demo-card h4,
+.demo-page .demo-card p,
+.demo-page .demo-card label,
+.demo-page .demo-prose,
+.demo-page .demo-prose p,
+.demo-page .demo-prose strong {
+    font-family: var(--demo-font);
+}
+
+/* Embedded in the Catalog / Guided Tracks shell. Standalone pages keep the link. */
+html.viz-embedded .demo-back {
+    display: none !important;
+}
+
+/* The shell pane is the viewport. Keep wide tables and hidden MathML
+   from opening a horizontal scrollbar across the demonstration. */
+html.viz-embedded body.demo-page {
+    overflow-x: clip;
+}
+
+html.viz-embedded .overflow-x-auto {
+    max-width: 100%;
+    min-width: 0;
+}
+
+html.viz-embedded .katex-mathml {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    clip: rect(1px, 1px, 1px, 1px) !important;
+}
+
+/*
+ * Notebook on the light page only. Connection notes stay plain.
+ * Plot wells and canvases get a flat fill so the page grid cannot
+ * show through a transparent drawing surface. Icon svgs have no id
+ * and keep a clear background. A chart svg with an id is a plot.
+ */
+
+body.demo-page:not(.connection-page) {
+    background-color: #ffffff !important;
+    background-image:
+        linear-gradient(to right, rgba(62, 108, 168, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(62, 108, 168, 0.12) 1px, transparent 1px) !important;
+    background-size: 28px 28px;
+    background-attachment: fixed;
+    box-shadow: inset 1px 0 0 rgba(176, 62, 62, 0.68);
+}
+
+body.demo-page :is(canvas, svg[id], .demo-plot, .canvas-wrap, .canvas-container, .kde-canvas) {
+    background-image: none !important;
+}
+
+body.demo-page canvas,
+body.demo-page svg[id] {
+    background-color: #ffffff;
+}
+
+@media (prefers-contrast: more) {
+    body.demo-page:not(.connection-page) {
+        background-image: none !important;
+        box-shadow: inset 1px 0 0 #6e2e2e;
+    }
+}
+
+@media (forced-colors: active) {
+    body.demo-page:not(.connection-page) {
+        background-color: Canvas !important;
+        background-image: none !important;
+        box-shadow: none;
+    }
+
+    body.demo-page canvas,
+    body.demo-page svg[id] {
+        background-color: Canvas;
+    }
+}
